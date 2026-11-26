@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>НОРА — хоррор-квест в Краснодаре (концепт)</title>
+<meta name="description" content="Хоррор-квест «НОРА» в Краснодаре: три комнаты, 60–70 минут, 2–6 человек, 18+. Красноармейская, 41. Бронь на сайте.">
+<meta name="theme-color" content="#08070b">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="НОРА — хоррор-квест в Краснодаре">
+<meta property="og:description" content="Три комнаты в подвале на Красноармейской. 60–70 минут, 2–6 человек, 18+.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2308070b'/%3E%3Crect x='24' y='12' width='16' height='40' rx='2' fill='%2317131b' stroke='%23c8231f' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts/fonts.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "EntertainmentBusiness",
+  "name": "НОРА",
+  "description": "Хоррор-квест: три комнаты, 60–70 минут, 2–6 человек, 18+.",
+  "priceRange": "2500–3500 ₽",
+  "telephone": "+7 (988) 000-00-00",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "ул. Красноармейская, 41",
+    "addressLocality": "Краснодар",
+    "addressCountry": "RU"
+  },
+  "openingHours": "Mo-Su 12:00-23:00"
+}
+</script>
+<style>
+  :root{
+    --bg:#08070b;
+    --bg-2:#0c0a11;
+    --card:#100d15;
+    --ink:#ece7e1;
+    --ink-2:#b8b0a8;
+    --muted:#7e756f;
+    --blood:#c8231f;
+    --blood-2:#e2413a;
+    --line:rgba(236,231,225,.12);
+    --line-2:rgba(236,231,225,.24);
+    --display:'Oswald',Impact,sans-serif;
+    --sans:'Golos Text',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --wrap:1220px;
+    --pad:clamp(18px,4vw,56px);
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;color-scheme:dark}
+  body{
+    background:var(--bg);color:var(--ink);font-family:var(--sans);
+    font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:9998;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  ::selection{background:var(--blood);color:#fff}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button,input,select{font:inherit;color:inherit}
+  button{cursor:pointer;background:none;border:0}
+  :focus-visible{outline:2px solid var(--blood-2);outline-offset:3px}
+  .wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+
+  /* header */
+  .header{position:sticky;top:0;z-index:100;background:rgba(8,7,11,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .header-in{display:flex;align-items:center;gap:clamp(16px,3vw,40px);height:72px}
+  .logo{display:flex;align-items:baseline;gap:10px;font-family:var(--display);font-weight:600;letter-spacing:.18em;font-size:22px}
+  .logo span{font-family:var(--sans);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .nav{display:flex;gap:26px;margin-left:auto;font-size:13px;color:var(--ink-2)}
+  .nav a{padding:6px 0;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+  .nav a:hover{color:var(--ink);border-color:var(--blood)}
+  .header-phone{font-size:13px;color:var(--ink-2);white-space:nowrap}
+  .header-phone:hover{color:var(--ink)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    height:46px;padding:0 22px;border:1px solid var(--blood);background:var(--blood);
+    color:#fff;font-size:13px;letter-spacing:.04em;text-transform:uppercase;
+    transition:background .2s,border-color .2s,color .2s;white-space:nowrap;
+  }
+  .btn:hover{background:var(--blood-2);border-color:var(--blood-2)}
+  .btn--ghost{background:transparent;border-color:var(--line-2);color:var(--ink)}
+  .btn--ghost:hover{background:rgba(236,231,225,.06);border-color:var(--ink-2)}
+  .btn--sm{height:40px;padding:0 16px;font-size:12px}
+
+  /* hero */
+  .hero{position:relative;border-bottom:1px solid var(--line);overflow:hidden}
+  .hero-in{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(40px,6vw,84px) 0}
+  .eyebrow{display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .eyebrow i{width:34px;height:1px;background:var(--blood);display:block}
+  .hero h1{
+    font-family:var(--display);font-weight:600;font-size:clamp(86px,17vw,236px);
+    line-height:.84;letter-spacing:.01em;margin:18px 0 22px;text-transform:uppercase;
+  }
+  .hero-lead{max-width:44ch;color:var(--ink-2);font-size:clamp(15px,1.4vw,18px)}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+  .hero-stats{display:grid;grid-template-columns:repeat(4,auto);gap:clamp(18px,3vw,44px);margin-top:38px;padding-top:26px;border-top:1px solid var(--line)}
+  .hero-stats b{display:block;font-family:var(--display);font-weight:600;font-size:22px;letter-spacing:.03em}
+  .hero-stats span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+  .hero-art{position:relative;aspect-ratio:4/5;border:1px solid var(--line);overflow:hidden;background:
+    radial-gradient(120% 90% at 50% 0%, #191420 0%, #0b0910 55%, #060509 100%);}
+  .hero-art::before{content:"";position:absolute;inset:0;background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.022) 0 1px, transparent 1px 92px),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.014) 0 1px, transparent 1px 120px);}
+  .wall{position:absolute;inset:0;background:
+    linear-gradient(180deg,#0d0b12 0%,#0a0810 62%,#060509 100%);}
+  .wall::before{content:"";position:absolute;inset:0;background:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.022) 0 1px,transparent 1px 118px),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 1px,transparent 1px 74px);}
+  .wall::after{content:"";position:absolute;left:0;right:0;top:79%;height:1px;background:rgba(255,255,255,.07);box-shadow:0 14px 0 rgba(0,0,0,.55),0 15px 0 rgba(255,255,255,.035)}
+  .door{position:absolute;left:17%;top:10%;width:66%;height:79%;
+    background:linear-gradient(180deg,#15121c 0%,#0d0a13 46%,#090710 100%);
+    border:1px solid #322a3d;
+    box-shadow:
+      0 0 0 7px #0b0910,
+      0 0 0 8px #2a2334,
+      0 0 0 9px #08070b,
+      inset 0 0 0 1px #000,
+      inset 0 30px 60px rgba(255,255,255,.022),
+      inset 0 -40px 70px rgba(0,0,0,.6),
+      0 50px 100px rgba(0,0,0,.9);
+  }
+  .door::before{content:"";position:absolute;inset:11px;border:1px solid rgba(255,255,255,.045);box-shadow:inset 0 0 40px rgba(0,0,0,.45)}
+  .door::after{content:"";position:absolute;right:13px;top:51%;width:7px;height:30px;border-radius:3px;background:linear-gradient(180deg,#4a4154,#2c2537);box-shadow:0 0 0 1px #14101b}
+  .door-plate{position:absolute;left:50%;top:26px;transform:translateX(-50%);font-family:var(--display);font-size:12px;letter-spacing:.28em;color:#8b8290;border:1px solid #322a3d;padding:4px 7px;background:rgba(0,0,0,.3)}
+  .door-peep{position:absolute;left:50%;top:36%;transform:translateX(-50%);width:11px;height:11px;border-radius:50%;background:#040308;box-shadow:0 0 0 2px #332b3e,0 0 0 3px #0a0810,inset 0 0 6px #000}
+  .door-hinge{position:absolute;left:-2px;width:12px;height:5px;background:linear-gradient(180deg,#3b3348,#1d1826);box-shadow:0 0 0 1px #0a0810}
+  .door-hinge--t{top:14%}
+  .door-hinge--b{bottom:14%}
+  .spill{position:absolute;left:19%;right:19%;bottom:9.2%;height:26px;
+    background:radial-gradient(60% 100% at 50% 0%,rgba(226,65,58,.5),rgba(200,35,31,.18) 55%,transparent 78%);
+    filter:blur(5px);pointer-events:none}
+  .hero-art::after{content:"";position:absolute;left:6%;right:6%;bottom:0;height:36%;background:radial-gradient(58% 100% at 50% 100%,rgba(200,35,31,.16),transparent 72%);pointer-events:none}
+  .seam{position:absolute;right:-2px;top:0;bottom:0;width:4px;background:linear-gradient(180deg,rgba(200,35,31,.25),#d02a24 46%,rgba(200,35,31,.3));box-shadow:0 0 26px 6px rgba(200,35,31,.35),0 0 90px 22px rgba(200,35,31,.13);animation:seam 7s ease-in-out infinite}
+  @keyframes seam{50%{opacity:.5}}
+  .floor{position:absolute;left:-10%;right:-10%;bottom:-2%;height:30%;background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.055) 0 1px, transparent 1px 38px),
+    linear-gradient(180deg,transparent,rgba(0,0,0,.7));transform:perspective(320px) rotateX(56deg);transform-origin:bottom}
+  .art-badge{position:absolute;top:14px;right:14px;z-index:2;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--line-2);padding:6px 10px;background:rgba(8,7,11,.6)}
+  .art-age{position:absolute;left:14px;bottom:14px;z-index:2;font-family:var(--display);font-weight:600;font-size:28px;line-height:1;color:var(--ink);border:1px solid var(--line-2);padding:8px 12px;background:rgba(8,7,11,.55)}
+
+  /* sections */
+  .section{padding:clamp(56px,7vw,104px) 0;border-bottom:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:14px}
+  .sec-num{font-size:11px;letter-spacing:.18em;color:var(--blood-2)}
+  .sec-head h2{font-family:var(--display);font-weight:600;font-size:clamp(30px,4.4vw,54px);line-height:1;text-transform:uppercase;letter-spacing:.01em}
+  .sec-note{margin-left:auto;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .sec-lead{max-width:62ch;color:var(--ink-2);margin-bottom:clamp(28px,4vw,46px)}
+
+  /* rooms */
+  .rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,22px)}
+  .room{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);transition:border-color .25s,transform .25s}
+  .room:hover{border-color:var(--line-2);transform:translateY(-3px)}
+  .room-media{position:relative;aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line);background:#08070b}
+  .room-media img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+  .room:hover .room-media img{transform:scale(1.035)}
+  .room-media::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 100%,transparent 30%,rgba(0,0,0,.55));pointer-events:none}
+  .room-num{position:absolute;left:14px;top:12px;z-index:2;font-size:11px;letter-spacing:.18em;color:rgba(236,231,225,.7)}
+  .room-age{position:absolute;right:12px;top:10px;z-index:2;font-size:10px;letter-spacing:.12em;color:rgba(236,231,225,.65);border:1px solid rgba(236,231,225,.28);padding:3px 7px}
+  .room-body{display:flex;flex-direction:column;gap:10px;padding:20px 20px 22px;flex:1}
+  .room-title{font-family:var(--display);font-weight:600;font-size:clamp(20px,2.2vw,26px);line-height:1.05;text-transform:uppercase;letter-spacing:.02em}
+  .room-meta{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .room-desc{font-size:14px;color:var(--ink-2);flex:1}
+  .room-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid var(--line);margin-top:4px}
+  .room-price{font-family:var(--display);font-weight:600;font-size:19px}
+  .room-price span{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:400}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2.4vw,30px);counter-reset:step}
+  .step{position:relative;padding-top:22px;border-top:1px solid var(--line)}
+  .step::before{counter-increment:step;content:"0" counter(step);position:absolute;top:-11px;left:0;background:var(--bg);padding-right:12px;font-size:11px;letter-spacing:.18em;color:var(--blood-2)}
+  .step h3{font-size:16px;margin-bottom:8px;font-weight:600}
+  .step p{font-size:14px;color:var(--ink-2)}
+
+  /* booking */
+  .booking{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(26px,4vw,64px);align-items:start}
+  .booking-aside p{color:var(--ink-2);font-size:14px;margin-top:10px;max-width:38ch}
+  .booking-list{list-style:none;margin-top:26px;display:grid;gap:12px;font-size:13px;color:var(--ink-2)}
+  .booking-list li{display:flex;gap:10px}
+  .booking-list li::before{content:"";width:5px;height:5px;background:var(--blood);transform:rotate(45deg);margin-top:9px;flex:0 0 auto}
+  .form{background:var(--card);border:1px solid var(--line);padding:clamp(18px,3vw,30px)}
+  .field{margin-bottom:16px}
+  .field > label,.field-label{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+  .input,select.input{width:100%;height:46px;background:#0a0810;border:1px solid var(--line-2);padding:0 13px;font-size:14px;transition:border-color .2s}
+  .input:focus{border-color:var(--blood);outline:none}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{height:38px;padding:0 13px;border:1px solid var(--line-2);font-size:12px;color:var(--ink-2);transition:.2s;background:#0a0810}
+  .chip:hover{border-color:var(--ink-2);color:var(--ink)}
+  .chip[aria-pressed="true"]{background:var(--blood);border-color:var(--blood);color:#fff}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .form .btn{width:100%;margin-top:6px}
+  .form-hint{font-size:11px;color:var(--muted);margin-top:12px;line-height:1.5}
+  .form-ok{display:none;border:1px solid rgba(200,35,31,.5);background:rgba(200,35,31,.08);padding:18px;font-size:14px}
+  .form-ok b{display:block;font-family:var(--display);font-size:18px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px}
+  .form.is-sent .form-body{display:none}
+  .form.is-sent .form-ok{display:block}
+
+  /* reviews */
+  .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,22px)}
+  .review{border:1px solid var(--line);background:var(--card);padding:22px;display:flex;flex-direction:column;gap:14px}
+  .review p{font-size:15px;color:var(--ink-2)}
+  .review footer{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:auto}
+  .quote-mark{font-family:var(--display);font-size:30px;line-height:1;color:var(--blood)}
+
+  /* faq */
+  .faq{max-width:860px}
+  .faq details{border-top:1px solid var(--line);padding:18px 0}
+  .faq details:last-child{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:18px;font-size:16px;font-weight:500}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-family:var(--display);font-size:22px;line-height:1;color:var(--blood-2);transition:transform .2s}
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq p{margin-top:10px;font-size:14px;color:var(--ink-2);max-width:64ch}
+
+  /* contacts */
+  .contacts{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,60px);align-items:start}
+  .contact-row{display:flex;justify-content:space-between;gap:18px;padding:16px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .contact-row span{color:var(--muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding-top:4px}
+  .contact-row b{font-weight:500;text-align:right}
+  .map-note{border:1px solid var(--line);background:
+    repeating-linear-gradient(0deg,rgba(236,231,225,.05) 0 1px,transparent 1px 44px),
+    repeating-linear-gradient(90deg,rgba(236,231,225,.05) 0 1px,transparent 1px 44px),var(--card);
+    padding:26px;min-height:240px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px}
+  .map-note b{font-family:var(--display);font-size:18px;letter-spacing:.05em;text-transform:uppercase}
+  .map-note span{font-size:13px;color:var(--ink-2)}
+
+  /* footer */
+  .footer{padding:30px 0 38px}
+  .footer-in{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
+  .footer-brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:17px;letter-spacing:.16em;color:var(--ink)}
+  .footer-brand i{width:6px;height:6px;background:var(--blood);transform:rotate(45deg);display:block}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .reveal.is-in{opacity:1;transform:none}
+
+  @media (max-width:1000px){
+    .nav{display:none}
+    .header-phone{margin-left:auto}
+    .hero-in{grid-template-columns:1fr;gap:34px}
+    .hero-art{max-width:520px;aspect-ratio:5/4;width:100%}
+    .rooms{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr 1fr;gap:26px}
+    .booking,.contacts{grid-template-columns:1fr}
+    .reviews{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    .header-in{height:64px;gap:12px}
+    .logo span{display:none}
+    .header-phone{font-size:12px}
+    .hero h1{font-size:clamp(72px,26vw,120px)}
+    .hero-stats{grid-template-columns:1fr 1fr;gap:18px 24px}
+    .rooms{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    .form-row{grid-template-columns:1fr}
+    .sec-note{display:none}
+    .contact-row{flex-direction:column;gap:4px}
+    .contact-row b{text-align:left}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="wrap header-in">
+    <a class="logo" href="#top">НОРА <span>хоррор-квест</span></a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#rooms">Комнаты</a>
+      <a href="#how">Как проходит</a>
+      <a href="#booking">Бронь</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="header-phone" href="tel:+79880000000">+7 (988) 000-00-00</a>
+    <a class="btn btn--sm" href="#booking">Забронировать</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <div class="eyebrow"><i aria-hidden="true"></i> Краснодар · Красноармейская, 41</div>
+        <h1>Нора</h1>
+        <p class="hero-lead">Три комнаты в подвале. 60–70 минут, 2–6 человек, 18+. Внутри темно, тесно и громко — свет гаснет не по расписанию.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#rooms">Выбрать комнату</a>
+          <a class="btn btn--ghost" href="#how">Как проходит</a>
+        </div>
+        <dl class="hero-stats">
+          <div><b>3</b><span>комнаты</span></div>
+          <div><b>60–70</b><span>минут</span></div>
+          <div><b>2–6</b><span>человек</span></div>
+          <div><b>2 500 ₽</b><span>от, за команду</span></div>
+        </dl>
+      </div>
+      <div class="hero-art">
+        <span class="art-badge">концепт</span>
+        <div class="wall" aria-hidden="true"></div>
+        <div class="door">
+          <span class="door-plate">13</span>
+          <span class="door-peep" aria-hidden="true"></span>
+          <span class="door-hinge door-hinge--t" aria-hidden="true"></span>
+          <span class="door-hinge door-hinge--b" aria-hidden="true"></span>
+          <span class="seam" aria-hidden="true"></span>
+        </div>
+        <div class="spill" aria-hidden="true"></div>
+        <div class="floor" aria-hidden="true"></div>
+        <span class="art-age">18+</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="rooms">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num">01</span>
+        <h2>Комнаты</h2>
+        <span class="sec-note">цена за команду, не за человека</span>
+      </div>
+      <p class="sec-lead reveal">Три сценария разной сложности. В каждой комнате работает стоп-слово, а администратор видит вас на камерах и слышит звук.</p>
+
+      <div class="rooms">
+        <article class="room reveal">
+          <div class="room-media">
+            <img src="img/art-tunnel.svg" width="800" height="500" alt="Тёмный земляной ход, уходящий вниз, с красным светом в глубине" loading="lazy">
+            <span class="room-num">01</span>
+            <span class="room-age">18+</span>
+          </div>
+          <div class="room-body">
+            <h3 class="room-title">Нора</h3>
+            <div class="room-meta"><span>60 минут</span><span>2–4 человека</span><span>сложность 4/5</span></div>
+            <p class="room-desc">Узкий земляной ход, который ведёт вниз. Свет гаснет через десять минут после старта — дальше по памяти и на слух.</p>
+            <div class="room-foot">
+              <div class="room-price">3 000 ₽<span>за команду</span></div>
+              <button class="btn btn--ghost btn--sm" type="button" data-room="Нора">Выбрать</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="room reveal">
+          <div class="room-media">
+            <img src="img/art-flat.svg" width="800" height="500" alt="Тёмная комната с холодным светом из окна и силуэтом дивана" loading="lazy">
+            <span class="room-num">02</span>
+            <span class="room-age">18+</span>
+          </div>
+          <div class="room-body">
+            <h3 class="room-title">Тихая квартира</h3>
+            <div class="room-meta"><span>70 минут</span><span>2–6 человек</span><span>сложность 3/5</span></div>
+            <p class="room-desc">Квартира, из которой уехали в спешке: вещи на местах, чайник ещё тёплый. Нужно понять, куда ушли хозяева, и не задержаться.</p>
+            <div class="room-foot">
+              <div class="room-price">3 500 ₽<span>за команду</span></div>
+              <button class="btn btn--ghost btn--sm" type="button" data-room="Тихая квартира">Выбрать</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="room reveal">
+          <div class="room-media">
+            <img src="img/art-cinema.svg" width="800" height="500" alt="Зал старого кинотеатра: ряды красных кресел и свет от экрана" loading="lazy">
+            <span class="room-num">03</span>
+            <span class="room-age">18+</span>
+          </div>
+          <div class="room-body">
+            <h3 class="room-title">Последний сеанс</h3>
+            <div class="room-meta"><span>60 минут</span><span>2–5 человек</span><span>сложность 5/5</span></div>
+            <p class="room-desc">Старый кинотеатр перед закрытием. Плёнка крутится, зал полный, но билетёр не отвечает. Самый сложный сценарий.</p>
+            <div class="room-foot">
+              <div class="room-price">3 000 ₽<span>за команду</span></div>
+              <button class="btn btn--ghost btn--sm" type="button" data-room="Последний сеанс">Выбрать</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num">02</span>
+        <h2>Как проходит</h2>
+        <span class="sec-note">от брони до выхода</span>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <h3>Выбираете комнату и время</h3>
+          <p>Бронь на сайте или в WhatsApp. Оплата на месте: карта или наличные.</p>
+        </div>
+        <div class="step reveal">
+          <h3>Приходите за 10 минут</h3>
+          <p>Красноармейская, 41, вход со двора. Инструктаж, шкафчики для вещей, вода.</p>
+        </div>
+        <div class="step reveal">
+          <h3>60–70 минут внутри</h3>
+          <p>Не ломать, не разделяться, стоп-слово работает всегда. Подсказки — по запросу.</p>
+        </div>
+        <div class="step reveal">
+          <h3>Разбор после игры</h3>
+          <p>Показываем, что пропустили, и фотографируем команду. Фото отдаём сразу.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="booking">
+    <div class="wrap booking">
+      <div class="booking-aside reveal">
+        <div class="sec-head">
+          <span class="sec-num">03</span>
+          <h2>Бронь</h2>
+        </div>
+        <p>Оставьте имя и телефон — подтвердим в WhatsApp в течение 15 минут и подскажем, как добраться.</p>
+        <ul class="booking-list">
+          <li>Сеансы с 12:00 до 22:00, последний старт в 21:30</li>
+          <li>Оплата на месте, картой или наличными</li>
+          <li>Отменить или перенести можно за 3 часа</li>
+          <li>С 16 лет — с письменным согласием родителей</li>
+        </ul>
+      </div>
+
+      <form class="form reveal" id="bookingForm" novalidate>
+        <div class="form-body">
+          <div class="field">
+            <label for="room">Комната</label>
+            <select class="input" id="room" name="room">
+              <option>Нора</option>
+              <option>Тихая квартира</option>
+              <option>Последний сеанс</option>
+            </select>
+          </div>
+          <div class="field">
+            <span class="field-label">Дата</span>
+            <div class="chips" id="dateChips" role="group" aria-label="Дата"></div>
+          </div>
+          <div class="field">
+            <span class="field-label">Время</span>
+            <div class="chips" id="timeChips" role="group" aria-label="Время"></div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="name">Имя</label>
+              <input class="input" id="name" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться">
+            </div>
+            <div class="field">
+              <label for="phone">Телефон</label>
+              <input class="input" id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__">
+            </div>
+          </div>
+          <div class="field">
+            <label for="people">Сколько человек</label>
+            <select class="input" id="people" name="people">
+              <option>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
+            </select>
+          </div>
+          <button class="btn" type="submit">Забронировать</button>
+          <p class="form-hint">Нажимая кнопку, вы соглашаетесь на обработку персональных данных. Это концепт: заявка не отправляется.</p>
+        </div>
+        <div class="form-ok" role="status" aria-live="polite">
+          <b>Заявка принята</b>
+          <span id="okText">Подтвердим в WhatsApp в течение 15 минут.</span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="section" id="reviews">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num">04</span>
+        <h2>Отзывы</h2>
+        <span class="sec-note">Карты · за последние месяцы</span>
+      </div>
+      <div class="reviews">
+        <blockquote class="review reveal">
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <p>Были в «Норе» вчетвером. Последние двадцать минут я держался за плечо друга и не отпускал.</p>
+          <footer>Кирилл · октябрь 2026</footer>
+        </blockquote>
+        <blockquote class="review reveal">
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <p>Взяли «Тихую квартиру» на день рождения. Никто не вышел скучающим, включая тех, кто «не боится такого».</p>
+          <footer>Алина · сентябрь 2026</footer>
+        </blockquote>
+        <blockquote class="review reveal">
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <p>«Последний сеанс» — единственный квест, где я реально забыл, что это игра.</p>
+          <footer>Максим · август 2026</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num">05</span>
+        <h2>Вопросы</h2>
+        <span class="sec-note">коротко о главном</span>
+      </div>
+      <div class="faq reveal">
+        <details>
+          <summary>Со скольки лет?</summary>
+          <p>18+. С 16 лет — с письменным согласием родителей, но окончательно решает администратор на месте. С детьми младше не запускаем даже в сопровождении взрослых.</p>
+        </details>
+        <details>
+          <summary>Что делать, если станет слишком страшно?</summary>
+          <p>Сказать стоп-слово «стоп». Игра остановится, свет включится, администратор выйдет к вам. Без вопросов и шуток — это нормальная часть игры, а не слабость.</p>
+        </details>
+        <details>
+          <summary>Сколько человек в команде?</summary>
+          <p>От 2 до 6, зависит от комнаты. Одному не запускаем: без второго игрока часть загадок не решается.</p>
+        </details>
+        <details>
+          <summary>Можно ли прийти выпившим?</summary>
+          <p>Нет. С алкоголем и в нетрезвом виде не пускаем — это правило безопасности, а не воспитания. Деньги вернём.</p>
+        </details>
+        <details>
+          <summary>Опоздали на 15 минут — что будет?</summary>
+          <p>Держим бронь 10 минут. Дальше запускаем, если позволяет расписание, но время игры сократится. Лучше позвоните — подскажем, как быстрее добраться.</p>
+        </details>
+        <details>
+          <summary>Можно фотографировать внутри?</summary>
+          <p>Во время игры — нет: вспышка и свет портят сценарий следующим командам. После выхода снимем вас на фоне комнаты и отдадим фото сразу.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contacts">
+    <div class="wrap contacts">
+      <div class="reveal">
+        <div class="sec-head">
+          <span class="sec-num">06</span>
+          <h2>Контакты</h2>
+        </div>
+        <div class="contact-row"><span>Адрес</span><b>Краснодар, Красноармейская, 41<br>вход со двора, цокольный этаж</b></div>
+        <div class="contact-row"><span>Часы</span><b>Ежедневно 12:00–23:00<br>последний старт в 21:30</b></div>
+        <div class="contact-row"><span>Телефон</span><b><a href="tel:+79880000000">+7 (988) 000-00-00</a></b></div>
+        <div class="contact-row"><span>WhatsApp</span><b><a href="https://wa.me/79880000000" target="_blank" rel="noopener">Написать в WhatsApp</a></b></div>
+      </div>
+      <div class="map-note reveal" aria-label="Как найти">
+        <b>Как найти</b>
+        <span>Дом на углу Красноармейской и Октябрьской. Арка во двор, сразу направо — железная дверь с красной лампой над ней.</span>
+        <span>Парковка во дворе, 6 мест. От остановки «Драмтеатр» — 4 минуты пешком.</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <span class="footer-brand"><i aria-hidden="true"></i> НОРА</span>
+    <span>© 2026 НОРА · концепт сайта</span>
+    <span>Бренд вымышленный, адрес и цены — для демонстрации</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  // Появление блоков
+  var items = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add("is-in"); });
+  }
+
+  // Даты и время
+  var dateBox = document.getElementById("dateChips");
+  var timeBox = document.getElementById("timeChips");
+  var form = document.getElementById("bookingForm");
+  var okText = document.getElementById("okText");
+  var selected = { date: "", time: "" };
+
+  var days = ["вс","пн","вт","ср","чт","пт","сб"];
+  var months = ["янв","фев","мар","апр","мая","июн","июл","авг","сен","окт","ноя","дек"];
+  var today = new Date();
+
+  for (var i = 0; i < 7; i++) {
+    var d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
+    var label = days[d.getDay()] + ", " + d.getDate() + " " + months[d.getMonth()];
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip";
+    b.textContent = label;
+    b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+    b.dataset.value = label;
+    if (i === 0) selected.date = label;
+    b.addEventListener("click", function(){
+      dateBox.querySelectorAll(".chip").forEach(function(c){ c.setAttribute("aria-pressed","false"); });
+      this.setAttribute("aria-pressed","true");
+      selected.date = this.dataset.value;
+    });
+    dateBox.appendChild(b);
+  }
+
+  ["12:00","14:00","16:00","18:00","20:00","21:30"].forEach(function(t, idx){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip";
+    b.textContent = t;
+    b.setAttribute("aria-pressed", idx === 0 ? "true" : "false");
+    b.dataset.value = t;
+    if (idx === 0) selected.time = t;
+    b.addEventListener("click", function(){
+      timeBox.querySelectorAll(".chip").forEach(function(c){ c.setAttribute("aria-pressed","false"); });
+      this.setAttribute("aria-pressed","true");
+      selected.time = this.dataset.value;
+    });
+    timeBox.appendChild(b);
+  });
+
+  // Кнопки «Выбрать» в карточках
+  var roomSelect = document.getElementById("room");
+  document.querySelectorAll("[data-room]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var name = btn.getAttribute("data-room");
+      Array.prototype.forEach.call(roomSelect.options, function(o){
+        if (o.text === name) roomSelect.value = o.text;
+      });
+      document.getElementById("booking").scrollIntoView({ behavior: "smooth", block: "start" });
+      setTimeout(function(){ roomSelect.focus({ preventScroll: true }); }, 450);
+    });
+  });
+
+  // Телефон: только цифры, формат +7 (999) 123-45-67
+  var phone = document.getElementById("phone");
+  function formatPhone(raw) {
+    var digits = String(raw).replace(/\D/g, "");
+    if (digits.charAt(0) === "8") digits = "7" + digits.slice(1);
+    if (digits.charAt(0) !== "7") digits = "7" + digits;
+    digits = digits.slice(0, 11);
+    var rest = digits.slice(1);
+    var out = "+7";
+    if (rest.length) out += " (" + rest.slice(0, 3);
+    if (rest.length >= 4) out += ") " + rest.slice(3, 6);
+    if (rest.length >= 7) out += "-" + rest.slice(6, 8);
+    if (rest.length >= 9) out += "-" + rest.slice(8, 10);
+    return out;
+  }
+  phone.addEventListener("input", function(){
+    phone.value = formatPhone(phone.value);
+  });
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = document.getElementById("name");
+    var digits = phone.value.replace(/\D/g, "");
+    var bad = false;
+
+    [name, phone].forEach(function(el){ el.style.borderColor = ""; });
+
+    if (name.value.trim().length < 2) { name.style.borderColor = "#c8231f"; bad = true; }
+    if (digits.length < 11) { phone.style.borderColor = "#c8231f"; bad = true; }
+    if (bad) return;
+
+    okText.textContent = roomSelect.value + ", " + selected.date + ", " + selected.time +
+      ", " + document.getElementById("people").value + " чел. Подтвердим в WhatsApp в течение 15 минут.";
+    form.classList.add("is-sent");
+    form.querySelector(".form-ok").scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+})();
+</script>
+</body>
+</html>

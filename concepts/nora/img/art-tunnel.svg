@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="53%" r="50%">
+      <stop offset="0" stop-color="#c8231f" stop-opacity=".55"/>
+      <stop offset=".55" stop-color="#c8231f" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#c8231f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".75"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="#08070b"/>
+  <polygon points="0,0 800,0 760,470 40,470" fill="#141019"/>
+  <polygon points="48,32 752,32 706,440 94,440" fill="#0e0c14"/>
+  <polygon points="96,68 704,68 660,412 140,412" fill="#131019"/>
+  <polygon points="142,102 658,102 616,386 184,386" fill="#0c0a11"/>
+  <polygon points="186,134 614,134 574,360 226,360" fill="#110e17"/>
+  <polygon points="228,164 572,164 534,334 266,334" fill="#0a0810"/>
+  <polygon points="268,192 532,192 498,310 302,310" fill="#07060a"/>
+  <polygon points="302,216 498,216 470,290 330,290" fill="#050409"/>
+  <ellipse cx="400" cy="262" rx="150" ry="95" fill="url(#glow)"/>
+  <g stroke="#ece7e1" stroke-opacity=".05" stroke-width="1">
+    <path d="M40 470 L330 290"/><path d="M160 470 L356 290"/><path d="M300 470 L378 290"/>
+    <path d="M500 470 L422 290"/><path d="M640 470 L444 290"/><path d="M760 470 L470 290"/>
+  </g>
+  <rect x="40" y="440" width="720" height="30" fill="url(#floor)"/>
+  <g stroke="#ece7e1" stroke-opacity=".035" stroke-width="2">
+    <path d="M120 0 V500"/><path d="M240 0 V500"/><path d="M560 0 V500"/><path d="M680 0 V500"/>
+  </g>
+</svg>
